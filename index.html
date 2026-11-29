@@ -162,8 +162,9 @@
     .chess-board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border:5px solid #30372d;border-radius:6px;overflow:hidden}
     .chess-square{display:grid;place-items:center;position:relative;min-width:0;aspect-ratio:1;border:0;padding:0;font:clamp(24px,6vw,51px)/1 serif}
     .chess-square.light{background:#d9d3b9;color:#242821}.chess-square.dark{background:#667a58;color:#f5f2e7}
-    .chess-piece-white{color:#fffdf0;text-shadow:0 1px 2px #151811,1px 0 #151811,-1px 0 #151811,0 -1px #151811}
-    .chess-piece-black{color:#11140f;text-shadow:0 1px 1px #e4dec6,1px 0 1px #e4dec6,-1px 0 1px #e4dec6,0 -1px 1px #e4dec6}
+    .chess-piece-white{color:#fffdf0;-webkit-text-stroke:1px #20251e;text-shadow:0 1px 2px #151811,1px 0 2px #151811,-1px 0 2px #151811,0 -1px 2px #151811,0 2px 3px #151811}
+    .chess-piece-black{color:#11140f;-webkit-text-stroke:1px #fff3d4;text-shadow:0 1px 1px #fff3d4,1px 0 1px #fff3d4,-1px 0 1px #fff3d4,0 -1px 1px #fff3d4,0 2px 3px #151811}
+    .chess-piece-p{font-size:.76em}
     .chess-square.selected{box-shadow:inset 0 0 0 4px #f4d761}
     .chess-square.legal:after{content:"";position:absolute;width:24%;height:24%;border-radius:50%;background:#21321d66}
     .chess-square.capture:after{width:82%;height:82%;border:4px solid #e8ca58;background:transparent}
@@ -216,7 +217,7 @@
         <h1>Find <span>your player.</span></h1>
         <p>Search current stars, rising names, and all-time greats across the sports you love.</p>
         <div class="search-wrap">
-          <label class="search"><span class="search-icon">⌕</span><input id="search" type="search" autocomplete="off" placeholder="Try Jens Peter Hauge, R9, Joe Montana..." aria-label="Search any player"><kbd>ENTER ↵</kbd></label>
+          <label class="search"><span class="search-icon">⌕</span><input id="search" type="search" autocomplete="off" placeholder="Try Luther Burden (Bears), R9, or Joe Montana..." aria-label="Search any player"><kbd>ENTER ↵</kbd></label>
         </div>
         <div class="hint" id="hint">SOCCER · NFL · NBA · MLB · NHL · TENNIS · COLLEGE · GOLF · CRICKET · RUGBY · MOTORSPORTS · MMA</div>
       </section>
@@ -358,7 +359,7 @@
     const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
     const searchNoise=new Set(["best","biggest","greatest","top","player","players","stats","statistics","value","market","price","rank","ranking","overall","career","current","club","team","rc","card","soccer","football"]);
     function cleanPlayerQuery(value){
-      return normalize(value).split(" ").filter(token=>token&&!searchNoise.has(token)).join(" ");
+      return normalize(String(value||"").replace(/\s*\([^()]*\)\s*$/," ")).split(" ").filter(token=>token&&!searchNoise.has(token)).join(" ");
     }
     function canonicalPlayerName(name){
       const alias=Object.entries(aliases).find(([key])=>normalize(key)===normalize(name))?.[1];
@@ -511,11 +512,12 @@
     async function fetchSearch(query,sequence,filter){
       const searchTerm=aliases[query.trim()]||cleanPlayerQuery(query);
       const cacheKey=normalize(searchTerm);
+      const hasTrailingContext=/\s*\([^()]*\)\s*$/.test(query);
       if(!searchTerm)return;
       if(searchController)searchController.abort();
       searchController=new AbortController();
       const requests=[];
-      if(filter==="All"||filter==="Soccer"){
+      if(!hasTrailingContext&&(filter==="All"||filter==="Soccer")){
         const tmCached=transfermarktCache.get(cacheKey);
         requests.push((tmCached?Promise.resolve(tmCached):fetch(`/api/transfermarkt/search?q=${encodeURIComponent(searchTerm)}`,{signal:searchController.signal,headers:{Accept:"application/json"}}).then(async response=>{
           if(!response.ok){const payload=await response.json().catch(()=>({}));throw new Error(payload.error||`Transfermarkt returned HTTP ${response.status}`)}
@@ -1673,15 +1675,26 @@
       function initializeStockfish(){
         if(!window.crossOriginIsolated)return Promise.reject(new Error("Stockfish needs a secure isolated page. Open this site over HTTPS and reload."));
         if(chessStockfishReadyPromise)return chessStockfishReadyPromise;
-        chessStockfishReadyPromise=new Promise((resolve,reject)=>{
-          const worker=new Worker("/chess-assets/stockfish-worker.js",{type:"module"});
+        const workerUrl="/chess-assets/stockfish-worker.js";
+        const requiredAssets=[workerUrl,"/chess-assets/stockfish.js","/chess-assets/stockfish.wasm","/chess-assets/sf_19_smallnet.js","/chess-assets/sf_19_smallnet.wasm","/chess-assets/nn-61e7af4bb97d.nnue"];
+        chessStockfishReadyPromise=Promise.all(requiredAssets.map(async url=>{
+          let response;
+          try{response=await fetch(url,{cache:"no-store"})}
+          catch(error){throw new Error(`Could not fetch ${url}: ${error.message}`)}
+          if(!response.ok)throw new Error(`Stockfish asset ${url} returned HTTP ${response.status}.`);
+          const contentType=response.headers.get("content-type")||"";
+          if(url.endsWith(".js")&&!contentType.includes("javascript"))throw new Error(`Stockfish asset ${url} returned unexpected content type "${contentType}".`);
+          if(url.endsWith(".wasm")&&!contentType.includes("wasm"))throw new Error(`Stockfish asset ${url} returned unexpected content type "${contentType}".`);
+          await response.body?.cancel();
+        })).then(()=>new Promise((resolve,reject)=>{
+          const worker=new Worker(workerUrl,{type:"module"});
           chessStockfishWorker=worker;
-          const initializationTimeout=setTimeout(()=>reject(new Error("Stockfish took too long to start. Check your connection and retry.")),60000);
+          const initializationTimeout=setTimeout(()=>reject(new Error("Stockfish took too long to start after its assets loaded. Retry the engine.")),60000);
           worker.onmessage=event=>{
             const data=event.data;
             if(data.type==="ready"){clearTimeout(initializationTimeout);resolve();return}
             if(data.type==="error"){
-              const error=new Error(data.message||"Stockfish failed to start.");
+              const error=new Error(data.message||"Stockfish failed during worker initialization.");
               clearTimeout(initializationTimeout);
               if(chessStockfishPending&&data.id===chessStockfishPending.id){
                 const pending=chessStockfishPending;chessStockfishPending=null;clearTimeout(pending.timeout);
@@ -1701,13 +1714,13 @@
           };
           worker.onerror=event=>{
             clearTimeout(initializationTimeout);
-            const details=[event.message,event.filename,event.lineno&&`line ${event.lineno}`].filter(Boolean).join(" ");
-            const error=new Error(details?`Stockfish worker failed: ${details}`:"Stockfish worker failed. Check that the engine assets loaded and cross-origin isolation is enabled.");
+            const details=[event.message,event.filename,event.lineno&&`line ${event.lineno}`,event.error?.stack].filter(Boolean).join(" ");
+            const error=new Error(details?`Stockfish worker failed: ${details}`:"Stockfish worker failed while loading its module. Check browser console/network errors and cross-origin isolation.");
             if(chessStockfishPending){const pending=chessStockfishPending;chessStockfishPending=null;clearTimeout(pending.timeout);pending.reject(error)}
             reject(error);
           };
           worker.postMessage({type:"init"});
-        }).catch(error=>{
+        })).catch(error=>{
           stopStockfish();
           chessStockfishReadyPromise=null;
           throw error;
@@ -1783,7 +1796,7 @@
             const label=`${square}${piece?`, ${piece.color==="w"?"white":"black"} ${piece.type}`:""}`;
             const needsLeela=modeSelect.value!=="hard";
             const disabled=gameState.thinking||gameState.analyzing||(!analysis&&(needsLeela&&(gameState.loading||!gameState.engine)||gameState.game.turn()!==gameState.playerColor||Boolean(result)));
-            squares.push(`<button type="button" role="gridcell" class="chess-square ${classes.join(" ")}" data-square="${square}" aria-label="${label}" ${disabled?"disabled":""}>${piece?`<span class="chess-piece-${piece.color==="w"?"white":"black"}">${pieces[piece.color+piece.type]}</span>`:""}</button>`);
+            squares.push(`<button type="button" role="gridcell" class="chess-square ${classes.join(" ")}" data-square="${square}" aria-label="${label}" ${disabled?"disabled":""}>${piece?`<span class="chess-piece-${piece.color==="w"?"white":"black"} chess-piece-${piece.type}">${pieces[piece.color+piece.type]}</span>`:""}</button>`);
           }
         }
         board.innerHTML=squares.join("");

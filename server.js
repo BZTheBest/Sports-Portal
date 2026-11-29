@@ -13,6 +13,75 @@ const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || "";
 const DATABASE_URL = process.env.DATABASE_URL || "";
 const SESSION_COOKIE = "fulltime_session";
 const SESSION_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
+const STOCKFISH_WORKER_SOURCE = `let engine;
+let activeSearchId;
+
+function reportError(error) {
+  const message = error instanceof Error ? error.message : String(error);
+  self.postMessage({ type: "error", id: activeSearchId, message });
+}
+
+async function initialize() {
+  try {
+    const [module, networkResponse] = await Promise.all([
+      import("/chess-assets/stockfish.js"),
+      fetch("/chess-assets/nn-61e7af4bb97d.nnue")
+    ]);
+    if (!networkResponse.ok) {
+      throw new Error("Stockfish network returned HTTP " + networkResponse.status);
+    }
+    const network = new Uint8Array(await networkResponse.arrayBuffer());
+    engine = await module.default({
+      locateFile: file => new URL(file === "sf_19_smallnet.wasm" ? "/chess-assets/stockfish.wasm" : file, self.location.origin).href,
+      mainScriptUrlOrBlob: "/chess-assets/sf_19_smallnet.js",
+      listen: line => {
+        if (line === "uciok") {
+          setTimeout(() => {
+            engine.uci("setoption name Threads value 1");
+            engine.uci("setoption name Hash value 128");
+            engine.uci("isready");
+          });
+        } else if (line === "readyok" && activeSearchId === undefined) {
+          self.postMessage({ type: "ready" });
+        } else if (line.startsWith("bestmove ") && activeSearchId !== undefined) {
+          self.postMessage({ type: "line", id: activeSearchId, line });
+          activeSearchId = undefined;
+        } else if (activeSearchId !== undefined) {
+          self.postMessage({ type: "line", id: activeSearchId, line });
+        }
+      },
+      onError: message => reportError(message)
+    });
+    engine.setNnueBuffer(network);
+    engine.uci("uci");
+  } catch (error) {
+    reportError(error);
+  }
+}
+
+self.addEventListener("error", event => {
+  const details = [event.message, event.filename, event.lineno && "line " + event.lineno]
+    .filter(Boolean)
+    .join(" ");
+  reportError(details || event.error || "Stockfish worker runtime error.");
+});
+
+self.addEventListener("unhandledrejection", event => {
+  reportError(event.reason || "Stockfish worker initialization was rejected.");
+});
+
+self.addEventListener("message", event => {
+  const { type, id, fen, movetime } = event.data;
+  if (type === "init") {
+    void initialize();
+    return;
+  }
+  if (type === "search" && engine && activeSearchId === undefined) {
+    activeSearchId = id;
+    engine.uci("position fen " + fen);
+    engine.uci("go movetime " + movetime);
+  }
+});`;
 const googleClient = new OAuth2Client(GOOGLE_CLIENT_ID);
 const database = DATABASE_URL
   ? new Pool({
@@ -652,10 +721,6 @@ const server = http.createServer(async (request, response) => {
       file: "node_modules/@lichess-org/stockfish-web/sf_19_smallnet.wasm",
       type: "application/wasm"
     },
-    "/chess-assets/stockfish-worker.js": {
-      file: "public/chess/stockfish-worker.js",
-      type: "text/javascript; charset=utf-8"
-    },
     "/chess-assets/tinygyal-8.pb.gz": {
       file: "public/chess/tinygyal-8.pb.gz",
       type: "application/gzip"
@@ -665,6 +730,18 @@ const server = http.createServer(async (request, response) => {
       type: "application/octet-stream"
     }
   };
+  if (request.method === "GET" && requestUrl.pathname === "/chess-assets/stockfish-worker.js") {
+    response.writeHead(200, {
+      "Content-Type": "text/javascript; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Cross-Origin-Resource-Policy": "same-origin",
+      "Cross-Origin-Opener-Policy": "same-origin",
+      "Cross-Origin-Embedder-Policy": "require-corp",
+      "X-Content-Type-Options": "nosniff"
+    });
+    response.end(STOCKFISH_WORKER_SOURCE);
+    return;
+  }
   const chessAsset = chessAssets[requestUrl.pathname];
   if (request.method === "GET" && chessAsset) {
     const assetStream = fs.createReadStream(path.join(ROOT, chessAsset.file));
@@ -673,6 +750,8 @@ const server = http.createServer(async (request, response) => {
         "Content-Type": chessAsset.type,
         "Cache-Control": "public, max-age=86400",
         "Cross-Origin-Resource-Policy": "same-origin",
+        "Cross-Origin-Opener-Policy": "same-origin",
+        "Cross-Origin-Embedder-Policy": "require-corp",
         "X-Content-Type-Options": "nosniff"
       });
       assetStream.pipe(response);
