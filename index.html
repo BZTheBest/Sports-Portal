@@ -1627,7 +1627,7 @@
       modal.classList.remove("nfl-game-modal");
       backdrop.classList.add("chess-game-backdrop","show");
       modal.classList.add("chess-game-modal");
-      modal.innerHTML=`<div class="chess-game-shell"><header class="chess-game-header"><div class="chess-game-brand"><span class="chess-game-mark">♞</span><span><small>CHESS ENGINES · LEELA / STOCKFISH</small><strong>Play the AI</strong></span></div><button class="chess-game-close" aria-label="Close chess game">×</button></header><div class="chess-top"><div><div class="eyebrow">CHOOSE YOUR SIDE</div><h2 id="modal-title">Play Chess</h2></div><div class="chess-controls"><label>PLAY AS <select id="chess-side" aria-label="Choose your side"><option value="w">White</option><option value="b">Black</option></select></label><label>MODE <select id="chess-mode" aria-label="Chess game mode"><option value="easy">Easy · ~800 Rapid</option><option value="medium" selected>Medium · ~1200 Rapid</option><option value="hard">Hard · Stockfish 5s/move</option><option value="analysis">Analysis board</option></select></label></div></div><div class="chess-status chess-game-status" id="chess-status" role="status" aria-live="polite"></div><div class="chess-board-wrap"><div class="chess-board" id="chess-board" role="grid" aria-label="Chess board"></div><aside class="chess-side-panel"><div class="chess-controls"><button type="button" id="chess-new">New game</button><button type="button" id="chess-undo">Undo</button><button type="button" id="chess-analyze">Analyze position</button></div><div class="eyebrow">MOVE HISTORY</div><div class="chess-moves" id="chess-moves" aria-live="polite"></div></aside></div><p class="chess-attribution">Easy and Medium use Leela Chess Zero’s <a href="https://github.com/dkappe/leela-chess-weights/wiki/Bad-Gyal" target="_blank" rel="noopener noreferrer">TinyGyal-8 network</a> through <a href="https://github.com/lichess-org/zerofish" target="_blank" rel="noopener noreferrer">ZeroFish</a>. Hard uses Stockfish 19 with its full-size neural network and searches for about 5 seconds per move. Rapid ratings are approximate. Analysis lets you move either side freely.</p></div>`;
+      modal.innerHTML=`<div class="chess-game-shell"><header class="chess-game-header"><div class="chess-game-brand"><span class="chess-game-mark">♞</span><span><small>CHESS ENGINES · LEELA / STOCKFISH</small><strong>Play the AI</strong></span></div><button class="chess-game-close" aria-label="Close chess game">×</button></header><div class="chess-top"><div><div class="eyebrow">CHOOSE YOUR SIDE</div><h2 id="modal-title">Play Chess</h2></div><div class="chess-controls"><label>PLAY AS <select id="chess-side" aria-label="Choose your side"><option value="w">White</option><option value="b">Black</option></select></label><label>MODE <select id="chess-mode" aria-label="Chess game mode"><option value="easy">Easy · ~800 Rapid</option><option value="medium" selected>Medium · ~1200 Rapid</option><option value="hard">Hard · Stockfish · 10 sec/move</option><option value="analysis">Analysis board</option></select></label></div></div><div class="chess-status chess-game-status" id="chess-status" role="status" aria-live="polite"></div><div class="chess-board-wrap"><div class="chess-board" id="chess-board" role="grid" aria-label="Chess board"></div><aside class="chess-side-panel"><div class="chess-controls"><button type="button" id="chess-new">New game</button><button type="button" id="chess-undo">Undo</button><button type="button" id="chess-analyze">Analyze position</button></div><div class="eyebrow">MOVE HISTORY</div><div class="chess-moves" id="chess-moves" aria-live="polite"></div></aside></div><p class="chess-attribution">Easy and Medium use Leela Chess Zero’s <a href="https://github.com/dkappe/leela-chess-weights/wiki/Bad-Gyal" target="_blank" rel="noopener noreferrer">TinyGyal-8 network</a> through <a href="https://github.com/lichess-org/zerofish" target="_blank" rel="noopener noreferrer">ZeroFish</a>. Hard uses Stockfish 19 with a compact neural network under 2 MB and searches for about 10 seconds per move. Rapid ratings are approximate. Analysis lets you move either side freely.</p></div>`;
       const board=modal.querySelector("#chess-board"),status=modal.querySelector("#chess-status"),moves=modal.querySelector("#chess-moves"),modeSelect=modal.querySelector("#chess-mode"),sideSelect=modal.querySelector("#chess-side");
       let previousMode=modeSelect.value;
       const pieces={wk:"♔",wq:"♕",wr:"♖",wb:"♗",wn:"♘",wp:"♙",bk:"♚",bq:"♛",br:"♜",bb:"♝",bn:"♞",bp:"♟"};
@@ -1676,7 +1676,7 @@
         chessStockfishReadyPromise=new Promise((resolve,reject)=>{
           const worker=new Worker("/chess-assets/stockfish-worker.js",{type:"module"});
           chessStockfishWorker=worker;
-          const initializationTimeout=setTimeout(()=>reject(new Error("Stockfish took too long to start. The full-strength network is large; check your connection and retry.")),60000);
+          const initializationTimeout=setTimeout(()=>reject(new Error("Stockfish took too long to start. Check your connection and retry.")),60000);
           worker.onmessage=event=>{
             const data=event.data;
             if(data.type==="ready"){clearTimeout(initializationTimeout);resolve();return}
@@ -1701,7 +1701,8 @@
           };
           worker.onerror=event=>{
             clearTimeout(initializationTimeout);
-            const error=new Error(event.message||"Stockfish worker failed.");
+            const details=[event.message,event.filename,event.lineno&&`line ${event.lineno}`].filter(Boolean).join(" ");
+            const error=new Error(details?`Stockfish worker failed: ${details}`:"Stockfish worker failed. Check that the engine assets loaded and cross-origin isolation is enabled.");
             if(chessStockfishPending){const pending=chessStockfishPending;chessStockfishPending=null;clearTimeout(pending.timeout);pending.reject(error)}
             reject(error);
           };
@@ -1722,10 +1723,10 @@
           const timeout=setTimeout(()=>{
             if(!chessStockfishPending||chessStockfishPending.id!==id)return;
             chessStockfishPending=null;stopStockfish();chessStockfishReadyPromise=null;
-            reject(new Error("Stockfish search timed out. Retry the engine."));
+            reject(new Error("Stockfish search timed out after 30 seconds. Retry the engine."));
           },30000);
           chessStockfishPending={id,resolve,reject,timeout,score:undefined};
-          chessStockfishWorker.postMessage({type:"search",id,fen,movetime:5000});
+          chessStockfishWorker.postMessage({type:"search",id,fen,movetime:10000});
         });
       }
       function searchChessEngine(fen,mode){
