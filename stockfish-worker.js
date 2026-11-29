@@ -18,7 +18,7 @@ async function initialize() {
     const network = new Uint8Array(await networkResponse.arrayBuffer());
     engine = await module.default({
       locateFile: file => new URL(file === "sf_19_smallnet.wasm" ? "/chess-assets/stockfish.wasm" : file, self.location.origin).href,
-      mainScriptUrlOrBlob: "/chess-assets/stockfish.js",
+      mainScriptUrlOrBlob: "/chess-assets/sf_19_smallnet.js",
       listen: line => {
         if (line === "uciok") {
           setTimeout(() => {

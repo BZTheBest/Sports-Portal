@@ -640,7 +640,15 @@ const server = http.createServer(async (request, response) => {
       file: "node_modules/@lichess-org/stockfish-web/sf_19_smallnet.js",
       type: "text/javascript; charset=utf-8"
     },
+    "/chess-assets/sf_19_smallnet.js": {
+      file: "node_modules/@lichess-org/stockfish-web/sf_19_smallnet.js",
+      type: "text/javascript; charset=utf-8"
+    },
     "/chess-assets/stockfish.wasm": {
+      file: "node_modules/@lichess-org/stockfish-web/sf_19_smallnet.wasm",
+      type: "application/wasm"
+    },
+    "/chess-assets/sf_19_smallnet.wasm": {
       file: "node_modules/@lichess-org/stockfish-web/sf_19_smallnet.wasm",
       type: "application/wasm"
     },
