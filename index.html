@@ -156,6 +156,29 @@
     .chess-card .game-card-icon{background:#344127}
     .chess-card .game-card-copy small{color:#d9f39d}
     .chess-card .game-launch{color:#d9f39d;border-color:#637348}
+    .krillion-card{border-color:#675839;background:linear-gradient(145deg,#28261d,#181a16)}
+    .krillion-card .game-card-icon{background:#393124}
+    .krillion-card .game-card-copy small{color:#ffd27c}
+    .krillion-card .game-launch{color:#ffd27c;border-color:#70603d}
+    .krillion-shell{max-width:760px;margin:auto}
+    .krillion-stats{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:#20251e;font:10px "DM Mono",monospace;color:var(--muted)}
+    .krillion-stats b{color:#ffd27c}
+    .krillion-question{padding:16px;border:1px solid #5b5037;border-radius:9px;background:#26251d;font:600 16px/1.5 "Space Grotesk",sans-serif}
+    .krillion-form{display:flex;gap:8px;margin-top:12px}
+    .krillion-input{flex:1;min-width:0;padding:11px 12px;border:1px solid #444c3f;border-radius:7px;background:#22271f;color:var(--text);outline:0}
+    .krillion-input:focus{border-color:#ffd27c}
+    .krillion-status{min-height:20px;margin:9px 0;color:var(--muted);font-size:10px;line-height:1.5}
+    .krillion-status.correct{color:#d9f39d}
+    .krillion-status.missed{color:#ffb49a}
+    .krillion-guesses{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+    .krillion-guess{padding:7px 9px;border:1px solid #3c4437;border-radius:20px;background:#20251e;color:#c5ccbb;font-size:10px}
+    .krillion-guess.correct{border-color:#637348;color:#d9f39d}
+    .krillion-guess.missed{border-color:#63443a;color:#ffb49a}
+    .krillion-answer-list{max-height:210px;overflow:auto;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#171c16}
+    .krillion-answer-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #30372d;font-size:10px}
+    .krillion-answer-row:last-child{border-bottom:0}
+    .krillion-answer-row small{color:#ffd27c;font:10px "DM Mono",monospace;white-space:nowrap}
+    .krillion-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
     .chess-shell{max-width:900px;margin:auto}
     .chess-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
     .chess-board-wrap{display:grid;grid-template-columns:minmax(280px,560px) minmax(190px,1fr);gap:18px;margin-top:16px}
@@ -244,19 +267,24 @@
         </div>
       </section>
       <section class="profile" id="profile" aria-live="polite"></section>
-      <div class="extras"><button class="extra" id="award-open">🏆 Make a fan-made trophy announcement</button></div>
       <p class="disclaimer"><b>LIVE DATA · MULTIPLE SOURCES</b> · Soccer club and market values use <a href="https://www.transfermarkt.com/" target="_blank" rel="noopener noreferrer">Transfermarkt</a>; stats and injury reports use <a href="https://www.espn.com/" target="_blank" rel="noopener noreferrer">ESPN</a> and <a href="https://www.thesportsdb.com/" target="_blank" rel="noopener noreferrer">TheSportsDB</a> where available. Official fantasy points currently connect to Premier League FPL; other league points and availability coverage are not assumed. NBA challenge scores are actual ESPN box-score points. Missing data is not guessed.</p>
       </section>
       <section class="games-screen" id="games-screen">
         <div class="screen-title"><div><div class="eyebrow">PLAY A QUICK GAME</div><h1>Fun Minigames</h1><p>Pick a game. Make your lineup. Talk your sports talk.</p></div><button class="screen-back" data-open-screen="portal-home">← HOME</button></div>
         <div class="game-grid">
+          <article class="game-card krillion-card"><span class="game-card-icon">🌎</span><div class="game-card-copy"><small>ALL SPORTS · RARITY POINTS</small><h2>Krillion Sports</h2><p>Jump between NFL, MLB, NBA, soccer, tennis, and chess prompts. Find valid answers; rarer picks score more.</p><button class="game-launch" data-krillion-edition="Sports">PLAY SPORTS ↗</button></div></article>
+          <article class="game-card krillion-card"><span class="game-card-icon">🏈</span><div class="game-card-copy"><small>AMERICAN FOOTBALL · RARITY POINTS</small><h2>Krillion NFL</h2><p>Work through football prompts, from MVPs to players and teams.</p><button class="game-launch" data-krillion-edition="NFL">PLAY NFL ↗</button></div></article>
+          <article class="game-card krillion-card"><span class="game-card-icon">⚾</span><div class="game-card-copy"><small>BASEBALL · RARITY POINTS</small><h2>Krillion MLB</h2><p>Name baseball legends and build a score with less obvious answers.</p><button class="game-launch" data-krillion-edition="MLB">PLAY MLB ↗</button></div></article>
+          <article class="game-card krillion-card"><span class="game-card-icon">🏀</span><div class="game-card-copy"><small>BASKETBALL · RARITY POINTS</small><h2>Krillion NBA</h2><p>Take on NBA history, awards, scoring milestones, and team connections.</p><button class="game-launch" data-krillion-edition="NBA">PLAY NBA ↗</button></div></article>
+          <article class="game-card krillion-card"><span class="game-card-icon">⚽</span><div class="game-card-copy"><small>SOCCER · RARITY POINTS</small><h2>Krillion Soccer</h2><p>Top-five leagues show up most, with other leagues in the mix too.</p><button class="game-launch" data-krillion-edition="Soccer">PLAY SOCCER ↗</button></div></article>
+          <article class="game-card krillion-card"><span class="game-card-icon">🎾</span><div class="game-card-copy"><small>TENNIS · RARITY POINTS</small><h2>Krillion Tennis</h2><p>Grand Slam champions, world No. 1s, and Olympic singles winners.</p><button class="game-launch" data-krillion-edition="Tennis">PLAY TENNIS ↗</button></div></article>
+          <article class="game-card krillion-card"><span class="game-card-icon">♟</span><div class="game-card-copy"><small>CHESS · RARITY POINTS</small><h2>Krillion Chess</h2><p>Test your knowledge of grandmasters, title matches, and rating milestones.</p><button class="game-launch" data-krillion-edition="Chess">PLAY CHESS ↗</button></div></article>
           <article class="game-card"><span class="game-card-icon">⚽</span><div class="game-card-copy"><small>SOCCER · FANTASY DRAFT</small><h2>Ultimate XI</h2><p>Build a real formation from searchable soccer players, choose your league slate, and stay under the $100 budget.</p><button class="game-launch" id="draft-open">BUILD YOUR XI ↗</button></div></article>
           <article class="game-card featured"><span class="game-card-icon">🏈</span><div class="game-card-copy"><small>NFL · ALL-TIME FANTASY DRAFT</small><h2>NFL Perry Party</h2><p>Spin a random NFL team, then draft the greatest single-season fantasy lineup using standard points. Legends and retired players count too.</p><button class="game-launch" id="nfl-party-open">START PERRY PARTY ↗</button></div></article>
           <article class="game-card chess-card"><span class="game-card-icon">♞</span><div class="game-card-copy"><small>CHESS · NEURAL-NETWORK BOT</small><h2>Play the AI</h2><p>Play against Leela Chess Zero, a neural-network engine that learned from real chess games.</p><button class="game-launch" id="chess-open">PLAY CHESS ↗</button></div></article>
           <article class="game-card"><span class="game-card-icon">🏀</span><div class="game-card-copy"><small>NBA · DAILY CHALLENGE</small><h2>82-0</h2><p>Draft five players on today's slate. Their real NBA points count toward the 90-point target.</p><button class="game-launch" id="nba-open">PICK TODAY'S FIVE ↗</button></div></article>
-          <article class="game-card"><span class="game-card-icon">🏆</span><div class="game-card-copy"><small>FAN-MADE · JUST FOR FUN</small><h2>Trophy Hype</h2><p>Write a big winner announcement and celebrate your favorite player. This is fan-made, not an official result.</p><button class="game-launch" id="award-open">MAKE AN ANNOUNCEMENT ↗</button></div></article>
         </div>
-        <div class="game-hub-note"><b>More games are on the way.</b> New sports challenges can be added here without cluttering player search.</div>
+        <div class="game-hub-note"><b>Krillion scoring:</b> Each round gives you 10 guesses. Rarity points are curated game values, not real survey results; answer keys are curated and may not list every valid player.</div>
       </section>
     </main>
     <footer><span>FULLTIME · YOUR SPORTS DESK</span><span>LIVE SPORTS DATA · SEARCHABLE PLAYER INDEX</span></footer>
@@ -1936,16 +1964,85 @@
       draw();
       initializeEngine();
     }
+    let krillionDataPromise=null;
+    async function openKrillion(edition){
+      const session=++modalGeneration;
+      backdrop.classList.add("show");
+      modal.innerHTML=`<div class="modal-head"><span class="eyebrow">KRILLION · ${escapeHtml(edition.toUpperCase())}</span><button class="modal-close" aria-label="Close">×</button></div><h2 id="modal-title">Loading Krillion…</h2><p class="modal-copy">Loading the curated answer bank.</p>`;
+      modal.querySelector(".modal-close").addEventListener("click",closeModal);
+      try{
+        if(!krillionDataPromise)krillionDataPromise=fetch("/api/krillion/questions",{headers:{Accept:"application/json"}}).then(async response=>{if(!response.ok)throw new Error(`Question bank returned HTTP ${response.status}.`);return response.json()});
+        const bank=await krillionDataPromise;
+        if(session!==modalGeneration)return;
+        const questions=edition==="Sports"
+          ?Object.entries(bank).flatMap(([,data])=>data.questions.map(question=>({...question,weight:1})))
+          :bank[edition]?.questions;
+        if(!Array.isArray(questions)||!questions.length||questions.some(question=>!Array.isArray(question.answers)||question.answers.length<10))throw new Error("This edition does not have enough valid questions to start.");
+        const usedQuestions=new Set();
+        const guessedNames=new Set(),guessedLabels=new Map();
+        let currentQuestion=null,round=0,score=0,guessesUsed=0,feedback="",feedbackType="";
+        const normalizeAnswer=value=>String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+        const answerPoints=index=>Math.round(5+index/(currentQuestion.answers.length-1)*55);
+        const chooseQuestion=()=>{
+          if(usedQuestions.size===questions.length)usedQuestions.clear();
+          const available=questions.map((question,index)=>({question,index})).filter(entry=>!usedQuestions.has(entry.index));
+          const totalWeight=available.reduce((total,entry)=>total+Math.max(1,Number(entry.question.weight)||1),0);
+          let ticket=Math.random()*totalWeight;
+          let selected=available[available.length-1];
+          for(const entry of available){ticket-=Math.max(1,Number(entry.question.weight)||1);if(ticket<0){selected=entry;break}}
+          currentQuestion=selected.question;
+          usedQuestions.add(selected.index);
+          round++;
+          guessesUsed=0;
+          guessedNames.clear();
+          guessedLabels.clear();
+          feedback="";
+          feedbackType="";
+        };
+        const draw=()=>{
+          if(session!==modalGeneration)return;
+          const complete=guessesUsed>=10;
+          const orderedAnswers=currentQuestion.answers.map((name,index)=>({name,index,points:answerPoints(index)})).sort((a,b)=>b.points-a.points);
+          modal.innerHTML=`<div class="krillion-shell"><div class="modal-head"><span class="eyebrow">KRILLION · ${escapeHtml(edition.toUpperCase())}</span><button class="modal-close" aria-label="Close">×</button></div><h2 id="modal-title">Krillion ${escapeHtml(edition)}</h2><p class="modal-copy">You get 10 guesses. Enter a full player name; accents and punctuation do not matter. Rare answers score more; points are curated game tiers, not survey statistics.</p><div class="krillion-stats"><span>ROUND <b>${round}</b></span><span>GUESSES <b>${Math.max(0,10-guessesUsed)} / 10</b></span><span>YOUR SCORE <b>${score}</b></span></div><div class="krillion-question">${escapeHtml(currentQuestion.prompt)}</div><div class="krillion-status ${feedbackType}" role="status">${escapeHtml(feedback||"Type an answer and press Enter.")}</div>${!complete?`<form class="krillion-form" id="krillion-form"><input class="krillion-input" id="krillion-answer" type="text" autocomplete="off" maxlength="80" placeholder="Enter a player name…" aria-label="Your answer"><button class="primary" type="submit">GUESS</button></form><div class="krillion-buttons"><button class="formation" id="krillion-reveal">REVEAL ANSWERS</button></div>`:`<div class="krillion-answer-list" aria-label="Answer key">${orderedAnswers.map(answer=>`<div class="krillion-answer-row"><span>${escapeHtml(answer.name)}${guessedNames.has(normalizeAnswer(answer.name))?" ✓":""}</span><small>${answer.points} PTS</small></div>`).join("")}</div><div class="krillion-buttons"><button class="primary" id="krillion-next">NEXT QUESTION ↗</button></div>`}<div class="krillion-guesses">${[...guessedNames].map(name=>{const found=currentQuestion.answers.find(answer=>normalizeAnswer(answer)===name);return `<span class="krillion-guess ${found?"correct":"missed"}">${escapeHtml(found||guessedLabels.get(name))}</span>`}).join("")}</div></div>`;
+          modal.querySelector(".modal-close").addEventListener("click",closeModal);
+          const form=modal.querySelector("#krillion-form");
+          if(form){
+            form.addEventListener("submit",event=>{
+              event.preventDefault();
+              const input=modal.querySelector("#krillion-answer");
+              const answer=input.value.trim();
+              const normalized=normalizeAnswer(answer);
+              if(!normalized){feedback="Enter a name to use a guess.";feedbackType="";draw();return}
+              if(guessedNames.has(normalized)){feedback="You already tried that answer.";feedbackType="";draw();return}
+              guessedNames.add(normalized);
+              guessedLabels.set(normalized,answer);
+              guessesUsed++;
+              const index=currentQuestion.answers.findIndex(name=>normalizeAnswer(name)===normalized);
+              if(index>=0){const points=answerPoints(index);score+=points;feedback=`${currentQuestion.answers[index]} is in the answer key: +${points} points.`;feedbackType="correct"}
+              else{feedback="Not in this curated answer key. Try another.";feedbackType="missed"}
+              if(guessesUsed>=10)feedback+=" Round over — check the answer key below.";
+              draw();
+              modal.querySelector("#krillion-answer")?.focus();
+            });
+            modal.querySelector("#krillion-answer").focus();
+            modal.querySelector("#krillion-reveal").addEventListener("click",()=>{guessesUsed=10;feedback="Answer key revealed.";feedbackType="";draw()});
+          }
+          modal.querySelector("#krillion-next")?.addEventListener("click",()=>{chooseQuestion();draw()});
+        };
+        chooseQuestion();
+        draw();
+      }catch(error){
+        if(session!==modalGeneration)return;
+        krillionDataPromise=null;
+        modal.innerHTML=`<div class="modal-head"><span class="eyebrow">KRILLION · ${escapeHtml(edition.toUpperCase())}</span><button class="modal-close" aria-label="Close">×</button></div><h2 id="modal-title">Krillion could not start</h2><p class="modal-copy">${escapeHtml(error.message)}</p>`;
+        modal.querySelector(".modal-close").addEventListener("click",closeModal);
+      }
+    }
+    document.querySelectorAll("[data-krillion-edition]").forEach(button=>button.addEventListener("click",()=>openKrillion(button.dataset.krillionEdition)));
     document.getElementById("draft-open").addEventListener("click",openDraft);
     document.getElementById("nfl-party-open").addEventListener("click",openNflPerryParty);
     document.getElementById("nba-open").addEventListener("click",openNbaDaily);
     document.getElementById("chess-open").addEventListener("click",openChess);
-    document.getElementById("award-open").addEventListener("click",()=>{
-      backdrop.classList.add("show");
-      modal.innerHTML=`<div class="modal-head"><span class="eyebrow">FAN-MADE · JUST FOR FUN</span><button class="modal-close" aria-label="Close">×</button></div><h2 id="modal-title">Call the trophy moment</h2><p class="modal-copy">Write your own celebratory announcement. This does not represent an official award or result.</p><div class="award-form"><label>PLAYER NAME<input id="award-player" value="${escapeHtml(selectedPlayer?.name||"Josh Allen")}"></label><label>AWARD<input id="award-title" value="Most Valuable Player"></label></div><button class="primary" id="announce" style="margin-top:14px">MAKE THE ANNOUNCEMENT ↗</button><div class="announcement" id="award-result"></div>`;
-      modal.querySelector(".modal-close").addEventListener("click",closeModal);
-      modal.querySelector("#announce").addEventListener("click",()=>{const name=modal.querySelector("#award-player").value.trim()||"Your player",award=modal.querySelector("#award-title").value.trim()||"Champion";const output=modal.querySelector("#award-result");output.innerHTML=`${escapeHtml(name.toUpperCase())}, YOUR NEW ${escapeHtml(award.toUpperCase())}!<small>Fan-made announcement · not an official result</small>`;output.classList.add("show")});
-    });
   </script>
 </body>
 </html>

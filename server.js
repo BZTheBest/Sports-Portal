@@ -6,6 +6,7 @@ const { gunzipSync } = require("node:zlib");
 const { Pool } = require("pg");
 const { OAuth2Client } = require("google-auth-library");
 const nflTeamHistory = require("./nfl-team-history.json");
+const krillionQuestions = require("./krillion-questions.json");
 
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT = __dirname;
@@ -685,6 +686,15 @@ const server = http.createServer(async (request, response) => {
   const requestUrl = new URL(request.url, `http://${request.headers.host || "localhost"}`);
   if (requestUrl.pathname === "/api/health") {
     sendJson(response, 200, { status: "ok" });
+    return;
+  }
+  if (requestUrl.pathname === "/api/krillion/questions") {
+    if (request.method !== "GET") {
+      response.writeHead(405, { "Content-Type": "text/plain; charset=utf-8", Allow: "GET" });
+      response.end("Method not allowed");
+      return;
+    }
+    sendJson(response, 200, krillionQuestions);
     return;
   }
 

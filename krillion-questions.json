@@ -1,0 +1,147 @@
+{
+  "NFL": {
+    "icon": "🏈",
+    "questions": [
+      {
+        "prompt": "Name an NFL player who has won the Associated Press Most Valuable Player award.",
+        "answers": ["Tom Brady", "Peyton Manning", "Aaron Rodgers", "Patrick Mahomes", "Lamar Jackson", "Joe Montana", "Brett Favre", "Steve Young", "Kurt Warner", "Drew Brees", "Matt Ryan", "Cam Newton", "Adrian Peterson", "LaDainian Tomlinson", "Rich Gannon", "Steve McNair", "Terrell Davis", "Earl Campbell", "Ken Anderson", "Boomer Esiason"]
+      },
+      {
+        "prompt": "Name a player who has been named Super Bowl Most Valuable Player.",
+        "answers": ["Tom Brady", "Joe Montana", "Patrick Mahomes", "Terry Bradshaw", "Peyton Manning", "Eli Manning", "Steve Young", "Aaron Rodgers", "Drew Brees", "Nick Foles", "Von Miller", "Julian Edelman", "Malcolm Smith", "Desmond Howard", "Larry Brown", "Dexter Jackson", "Hines Ward", "Santonio Holmes", "Joe Flacco", "Matthew Stafford", "Jerry Rice", "Doug Williams", "Phil Simms", "Mark Rypien", "Bart Starr", "John Elway", "Kurt Warner", "Ben Roethlisberger", "Russell Wilson", "Cooper Kupp", "James Harrison", "Ray Lewis"]
+      },
+      {
+        "prompt": "Name a player who has played regular-season games for both the Chicago Bears and another NFL team.",
+        "answers": ["Khalil Mack", "Jay Cutler", "Brandon Marshall", "Greg Olsen", "Julius Peppers", "Jared Allen", "Matt Forte", "Thomas Jones", "Muhsin Muhammad", "Charles Tillman", "Richard Dent", "Jim Harbaugh", "Rex Grossman", "Kyle Orton", "Mitchell Trubisky", "Jordan Howard", "Allen Robinson", "Taylor Gabriel", "Robbie Gould", "Akiem Hicks"]
+      },
+      {
+        "prompt": "Name a quarterback who has started games for at least three NFL franchises.",
+        "answers": ["Ryan Fitzpatrick", "Josh McCown", "Case Keenum", "Brett Favre", "Carson Wentz", "Joe Flacco", "Andy Dalton", "Sam Bradford", "Teddy Bridgewater", "Baker Mayfield", "Jacoby Brissett", "Marcus Mariota", "Mitchell Trubisky", "Geno Smith", "Jameis Winston", "Kerry Collins", "Vinny Testaverde", "Jeff George", "Drew Bledsoe", "Alex Smith"]
+      }
+    ]
+  },
+  "MLB": {
+    "icon": "⚾",
+    "questions": [
+      {
+        "prompt": "Name a Major League Baseball player who hit at least 500 career home runs.",
+        "answers": ["Babe Ruth", "Hank Aaron", "Barry Bonds", "Alex Rodriguez", "Albert Pujols", "Willie Mays", "Ken Griffey Jr.", "Jim Thome", "Sammy Sosa", "Frank Thomas", "Manny Ramirez", "Mickey Mantle", "David Ortiz", "Rafael Palmeiro", "Eddie Murray", "Gary Sheffield", "Mel Ott", "Reggie Jackson", "Mike Schmidt", "Jimmie Foxx", "Willie McCovey", "Frank Robinson", "Harmon Killebrew", "Mark McGwire", "Ernie Banks", "Eddie Mathews", "Miguel Cabrera"]
+      },
+      {
+        "prompt": "Name a player who has won the MLB Most Valuable Player award.",
+        "answers": ["Mike Trout", "Shohei Ohtani", "Aaron Judge", "Barry Bonds", "Albert Pujols", "Alex Rodriguez", "Mookie Betts", "Bryce Harper", "Ken Griffey Jr.", "Cal Ripken Jr.", "Frank Thomas", "Miguel Cabrera", "Roberto Clemente", "Willie Mays", "Hank Aaron", "Jackie Robinson", "Joe DiMaggio", "Stan Musial", "Mickey Mantle", "Yogi Berra", "Ernie Banks", "Harmon Killebrew", "Frank Robinson", "Dale Murphy", "Andre Dawson", "Kirk Gibson", "Jeff Bagwell", "Chipper Jones", "Sandy Koufax", "Jose Altuve"]
+      },
+      {
+        "prompt": "Name a player who has played for both the New York Yankees and at least one other MLB team.",
+        "answers": ["Babe Ruth", "Alex Rodriguez", "Reggie Jackson", "Roger Clemens", "CC Sabathia", "Ichiro Suzuki", "Aroldis Chapman", "Robinson Canó", "Giancarlo Stanton", "Gerrit Cole", "Paul O'Neill", "Johnny Damon", "Hideki Matsui", "Randy Johnson", "Mark Teixeira", "Alfonso Soriano", "Anthony Rizzo", "Starlin Castro", "Rickey Henderson", "David Justice", "Curtis Granderson", "Gary Sheffield", "Jason Giambi", "Carlos Beltrán", "Roger Maris"]
+      },
+      {
+        "prompt": "Name a pitcher who has recorded at least 3,000 career strikeouts in MLB.",
+        "answers": ["Nolan Ryan", "Randy Johnson", "Roger Clemens", "Steve Carlton", "Tom Seaver", "Don Sutton", "Gaylord Perry", "Walter Johnson", "Greg Maddux", "Pedro Martínez", "Max Scherzer", "Justin Verlander", "Curt Schilling", "Fergie Jenkins", "Phil Niekro", "Bert Blyleven", "John Smoltz", "CC Sabathia", "Clayton Kershaw"]
+      }
+    ]
+  },
+  "NBA": {
+    "icon": "🏀",
+    "questions": [
+      {
+        "prompt": "Name a player who has won the NBA Most Valuable Player award.",
+        "answers": ["LeBron James", "Michael Jordan", "Kareem Abdul-Jabbar", "Magic Johnson", "Larry Bird", "Stephen Curry", "Kobe Bryant", "Shaquille O'Neal", "Tim Duncan", "Kevin Durant", "Giannis Antetokounmpo", "Nikola Jokić", "Joel Embiid", "Dirk Nowitzki", "Steve Nash", "James Harden", "Russell Westbrook", "Moses Malone", "Charles Barkley", "Hakeem Olajuwon", "Julius Erving", "Bob Pettit", "Bill Russell", "Wilt Chamberlain", "Dave Cowens", "Wes Unseld", "Bob McAdoo", "Allen Iverson", "Kevin Garnett", "Derrick Rose"]
+      },
+      {
+        "prompt": "Name a player who has played regular-season games for both the Los Angeles Lakers and another NBA team.",
+        "answers": ["LeBron James", "Shaquille O'Neal", "Kareem Abdul-Jabbar", "Anthony Davis", "Wilt Chamberlain", "Pau Gasol", "Dwight Howard", "Steve Nash", "Gary Payton", "Karl Malone", "Lamar Odom", "D'Angelo Russell", "Russell Westbrook", "Carmelo Anthony", "Dennis Rodman", "Derek Fisher", "Ron Artest", "Glen Rice", "Eddie Jones", "Nick Van Exel", "Robert Horry", "Byron Scott", "Luka Dončić"]
+      },
+      {
+        "prompt": "Name an NBA player who scored at least 25,000 regular-season career points.",
+        "answers": ["LeBron James", "Kareem Abdul-Jabbar", "Karl Malone", "Kobe Bryant", "Michael Jordan", "Dirk Nowitzki", "Wilt Chamberlain", "Kevin Durant", "Shaquille O'Neal", "Carmelo Anthony", "Moses Malone", "Elvin Hayes", "Hakeem Olajuwon", "Oscar Robertson", "Dominique Wilkins", "Tim Duncan", "Paul Pierce", "John Havlicek", "James Harden", "Russell Westbrook", "Reggie Miller", "Jerry West", "Vince Carter", "Alex English", "Kevin Garnett"]
+      },
+      {
+        "prompt": "Name a player who has won the NBA Finals Most Valuable Player award.",
+        "answers": ["Michael Jordan", "LeBron James", "Magic Johnson", "Tim Duncan", "Shaquille O'Neal", "Kobe Bryant", "Stephen Curry", "Kevin Durant", "Kawhi Leonard", "Giannis Antetokounmpo", "Nikola Jokić", "Larry Bird", "Hakeem Olajuwon", "Isiah Thomas", "Dwyane Wade", "Tony Parker", "Dirk Nowitzki", "Paul Pierce", "Andre Iguodala", "Willis Reed", "Jo Jo White", "Moses Malone", "James Worthy", "Dennis Johnson", "Cedric Maxwell", "Chauncey Billups", "Wes Unseld", "Julius Erving", "Kareem Abdul-Jabbar", "Kevin Garnett"]
+      }
+    ]
+  },
+  "Soccer": {
+    "icon": "⚽",
+    "questions": [
+      {
+        "prompt": "Name a player who has played for a Greater Manchester club in the Premier League, Championship, League One, or League Two.",
+        "weight": 2,
+        "answers": ["Wayne Rooney", "Cristiano Ronaldo", "Ryan Giggs", "David Beckham", "Paul Scholes", "Roy Keane", "Eric Cantona", "Nicolas Anelka", "Jay-Jay Okocha", "Kevin Davies", "Gary Cahill", "Leighton Baines", "Antonio Valencia", "Victor Moses", "Hugo Rodallega", "Charles N'Zogbia", "Ben Watson", "James McCarthy", "Graeme Sharp", "Scott Carson"]
+      },
+      {
+        "prompt": "Name a player who has played in both the Premier League and La Liga.",
+        "weight": 4,
+        "answers": ["Cristiano Ronaldo", "Thierry Henry", "David Beckham", "Luis Suárez", "Gareth Bale", "Fernando Torres", "Cesc Fàbregas", "Sergio Agüero", "David Silva", "Xabi Alonso", "Michael Owen", "Ángel Di María", "Juan Mata", "Raphinha", "Alexis Sánchez", "Kevin-Prince Boateng", "Samuel Eto'o", "Diego Costa", "Nicolas Anelka", "Gerard Piqué", "Santi Cazorla", "Pablo Zabaleta", "Yaya Touré"]
+      },
+      {
+        "prompt": "Name a player who has played for a club in Portugal, the Netherlands, Belgium, Brazil, or MLS.",
+        "weight": 1,
+        "answers": ["Lionel Messi", "Cristiano Ronaldo", "Zlatan Ibrahimović", "Luis Suárez", "Neymar", "Ronaldinho", "Ronaldo Nazário", "Kaká", "Romário", "David Beckham", "Wayne Rooney", "Frank Lampard", "Steven Gerrard", "Kevin De Bruyne", "Vincent Kompany", "Luis Figo", "Robin van Persie", "Arjen Robben", "Wesley Sneijder", "Ruud Gullit", "Hulk", "Didier Drogba", "Héctor Herrera", "Thiago Almada"]
+      },
+      {
+        "prompt": "Name a player who has won the UEFA Champions League as a player.",
+        "weight": 3,
+        "answers": ["Cristiano Ronaldo", "Lionel Messi", "Karim Benzema", "Luka Modrić", "Toni Kroos", "Sergio Ramos", "Andrés Iniesta", "Xavi", "Gerard Piqué", "Clarence Seedorf", "Paolo Maldini", "Alessandro Del Piero", "Didier Drogba", "Samuel Eto'o", "Zinedine Zidane", "Ronaldinho", "Kaká", "Gareth Bale", "Sadio Mané", "Thierry Henry", "David Beckham", "Frank Lampard", "Steven Gerrard", "Iker Casillas", "Dani Alves", "Thomas Müller", "Arjen Robben", "Robert Lewandowski"]
+      },
+      {
+        "prompt": "Name a player who has played in both the Premier League and Bundesliga.",
+        "weight": 4,
+        "answers": ["Kevin De Bruyne", "Erling Haaland", "Ilkay Gündogan", "Jadon Sancho", "Pierre-Emerick Aubameyang", "Christian Pulisic", "Son Heung-min", "Michael Ballack", "Mesut Özil", "Leroy Sané", "Henrikh Mkhitaryan", "Kevin-Prince Boateng", "Vincent Kompany", "Ivan Perišić", "André Schürrle", "Emre Can", "Xabi Alonso", "Claudio Pizarro", "Owen Hargreaves", "Demba Ba"]
+      },
+      {
+        "prompt": "Name a player who has played in both the Premier League and Serie A.",
+        "weight": 4,
+        "answers": ["Cristiano Ronaldo", "Zlatan Ibrahimović", "Romelu Lukaku", "Mohamed Salah", "Patrick Vieira", "Thierry Henry", "Gianfranco Zola", "Gianluca Vialli", "Hernán Crespo", "Mario Balotelli", "Carlos Tevez", "Paul Pogba", "Edin Džeko", "David Platt", "Ashley Cole", "Alexis Sánchez", "Olivier Giroud", "Fernando Torres", "Christian Eriksen", "Joe Hart"]
+      },
+      {
+        "prompt": "Name a player who has played in both the Premier League and Ligue 1.",
+        "weight": 4,
+        "answers": ["Nicolas Anelka", "Didier Drogba", "David Ginola", "George Weah", "Zlatan Ibrahimović", "Eden Hazard", "Bernardo Silva", "Emmanuel Petit", "Robert Pires", "Eric Cantona", "Claude Makélélé", "Petr Čech", "Florent Malouda", "Laurent Blanc", "Moussa Sissoko", "Alexandre Lacazette", "Olivier Giroud", "Angel Di María", "Hatem Ben Arfa"]
+      }
+    ]
+  },
+  "Tennis": {
+    "icon": "🎾",
+    "questions": [
+      {
+        "prompt": "Name a player who has won a Grand Slam singles title.",
+        "answers": ["Novak Djokovic", "Rafael Nadal", "Roger Federer", "Serena Williams", "Steffi Graf", "Martina Navratilova", "Chris Evert", "Margaret Court", "Pete Sampras", "Andre Agassi", "Billie Jean King", "Monica Seles", "Venus Williams", "Naomi Osaka", "Carlos Alcaraz", "Jannik Sinner", "Iga Świątek", "Aryna Sabalenka", "Justine Henin", "Kim Clijsters", "Andy Murray", "Lleyton Hewitt", "Gustavo Kuerten", "Maria Sharapova", "Lindsay Davenport", "Li Na", "Angelique Kerber", "Stan Wawrinka", "Marat Safin", "Goran Ivanišević"]
+      },
+      {
+        "prompt": "Name a player who has won the Wimbledon singles title.",
+        "answers": ["Roger Federer", "Novak Djokovic", "Rafael Nadal", "Serena Williams", "Martina Navratilova", "Pete Sampras", "Steffi Graf", "Venus Williams", "Björn Borg", "John McEnroe", "Billie Jean King", "Chris Evert", "Andy Murray", "Evonne Goolagong Cawley", "Boris Becker", "Lleyton Hewitt", "Goran Ivanišević", "Maria Sharapova", "Amélie Mauresmo", "Garbiñe Muguruza", "Ashleigh Barty", "Carlos Alcaraz", "Jana Novotná", "Michael Stich", "Pat Cash", "Richard Krajicek"]
+      },
+      {
+        "prompt": "Name a player who has reached world No. 1 in the ATP or WTA singles rankings.",
+        "answers": ["Novak Djokovic", "Roger Federer", "Rafael Nadal", "Serena Williams", "Steffi Graf", "Martina Navratilova", "Chris Evert", "Pete Sampras", "Andre Agassi", "Iga Świątek", "Carlos Alcaraz", "Jannik Sinner", "Andy Murray", "Daniil Medvedev", "Ashleigh Barty", "Naomi Osaka", "Simona Halep", "Caroline Wozniacki", "Justine Henin", "Kim Clijsters", "Lleyton Hewitt", "Juan Carlos Ferrero", "Gustavo Kuerten", "Marat Safin", "Amélie Mauresmo", "Venus Williams", "Lindsay Davenport", "Tracy Austin"]
+      },
+      {
+        "prompt": "Name a player who has won an Olympic tennis singles gold medal.",
+        "answers": ["Rafael Nadal", "Serena Williams", "Andy Murray", "Steffi Graf", "Andre Agassi", "Venus Williams", "Monica Puig", "Elena Dementieva", "Nicolas Massu", "Marc Rosset", "Jennifer Capriati", "Miloslav Mečíř", "Alexander Zverev", "Zheng Qinwen", "Lindsay Davenport", "Yevgeny Kafelnikov", "Justine Henin"]
+      }
+    ]
+  },
+  "Chess": {
+    "icon": "♟",
+    "questions": [
+      {
+        "prompt": "Name a player who has held the undisputed World Chess Championship.",
+        "answers": ["Magnus Carlsen", "Garry Kasparov", "Anatoly Karpov", "Viswanathan Anand", "Vladimir Kramnik", "Bobby Fischer", "Mikhail Tal", "Tigran Petrosian", "Mikhail Botvinnik", "José Raúl Capablanca", "Alexander Alekhine", "Emanuel Lasker", "Wilhelm Steinitz", "Ding Liren", "Vasily Smyslov", "Boris Spassky", "Max Euwe"]
+      },
+      {
+        "prompt": "Name a player who has won the Candidates Tournament and earned a World Championship match.",
+        "answers": ["Fabiano Caruana", "Ian Nepomniachtchi", "Viswanathan Anand", "Garry Kasparov", "Anatoly Karpov", "Boris Spassky", "Bobby Fischer", "Vasily Smyslov", "David Bronstein", "Tigran Petrosian", "Viktor Korchnoi", "Sergey Karjakin", "Ding Liren", "Magnus Carlsen", "Dommaraju Gukesh", "Nigel Short", "Alexei Shirov", "Boris Gelfand"]
+      },
+      {
+        "prompt": "Name a chess grandmaster who has represented the United States.",
+        "answers": ["Fabiano Caruana", "Hikaru Nakamura", "Levon Aronian", "Wesley So", "Bobby Fischer", "Sam Shankland", "Ray Robson", "Hans Niemann", "Daniel Naroditsky", "Jeffery Xiong", "Awonder Liang", "Samuel Sevian", "Robert Hess", "Alex Lenderman", "Irina Krush", "Yasser Seirawan", "Gata Kamsky", "Alexander Onischuk", "Joel Benjamin", "John Fedorowicz"]
+      },
+      {
+        "prompt": "Name a player who has achieved a classical FIDE rating of 2,800 or higher.",
+        "answers": ["Magnus Carlsen", "Garry Kasparov", "Fabiano Caruana", "Levon Aronian", "Wesley So", "Hikaru Nakamura", "Vladimir Kramnik", "Viswanathan Anand", "Veselin Topalov", "Shakhriyar Mamedyarov", "Ding Liren", "Maxime Vachier-Lagrave", "Alexander Grischuk", "Alireza Firouzja"]
+      }
+    ]
+  }
+}
