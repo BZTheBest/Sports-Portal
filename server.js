@@ -29,7 +29,7 @@ async function initialize() {
       fetch("/chess-assets/nn-61e7af4bb97d.nnue")
     ]);
     if (!networkResponse.ok) {
-      throw new Error("Stockfish network returned HTTP " + networkResponse.status);
+      throw new Error("Hard AI network returned HTTP " + networkResponse.status);
     }
     const network = new Uint8Array(await networkResponse.arrayBuffer());
     engine = await module.default({
@@ -64,11 +64,11 @@ self.addEventListener("error", event => {
   const details = [event.message, event.filename, event.lineno && "line " + event.lineno]
     .filter(Boolean)
     .join(" ");
-  reportError(details || event.error || "Stockfish worker runtime error.");
+  reportError(details || event.error || "Hard AI worker runtime error.");
 });
 
 self.addEventListener("unhandledrejection", event => {
-  reportError(event.reason || "Stockfish worker initialization was rejected.");
+  reportError(event.reason || "Hard AI worker initialization was rejected.");
 });
 
 self.addEventListener("message", event => {
