@@ -58,7 +58,7 @@
       },
       {
         "prompt": "Name a player who has won the NBA Finals Most Valuable Player award.",
-        "answers": ["Michael Jordan", "LeBron James", "Magic Johnson", "Tim Duncan", "Shaquille O'Neal", "Kobe Bryant", "Stephen Curry", "Kevin Durant", "Kawhi Leonard", "Giannis Antetokounmpo", "Nikola Jokić", "Larry Bird", "Hakeem Olajuwon", "Isiah Thomas", "Dwyane Wade", "Tony Parker", "Dirk Nowitzki", "Paul Pierce", "Andre Iguodala", "Willis Reed", "Jo Jo White", "Moses Malone", "James Worthy", "Dennis Johnson", "Cedric Maxwell", "Chauncey Billups", "Wes Unseld", "Julius Erving", "Kareem Abdul-Jabbar", "Kevin Garnett"]
+        "answers": ["Michael Jordan", "LeBron James", "Magic Johnson", "Tim Duncan", "Shaquille O'Neal", "Kobe Bryant", "Stephen Curry", "Kevin Durant", "Kawhi Leonard", "Giannis Antetokounmpo", "Nikola Jokić", "Larry Bird", "Hakeem Olajuwon", "Isiah Thomas", "Dwyane Wade", "Tony Parker", "Dirk Nowitzki", "Paul Pierce", "Andre Iguodala", "Willis Reed", "Jo Jo White", "Moses Malone", "James Worthy", "Dennis Johnson", "Cedric Maxwell", "Chauncey Billups", "Wes Unseld", "Kareem Abdul-Jabbar", "Kevin Garnett"]
       }
     ]
   },
@@ -68,7 +68,7 @@
       {
         "prompt": "Name a player who has played for a Greater Manchester club in the Premier League, Championship, League One, or League Two.",
         "weight": 2,
-        "answers": ["Wayne Rooney", "Cristiano Ronaldo", "Ryan Giggs", "David Beckham", "Paul Scholes", "Roy Keane", "Eric Cantona", "Nicolas Anelka", "Jay-Jay Okocha", "Kevin Davies", "Gary Cahill", "Leighton Baines", "Antonio Valencia", "Victor Moses", "Hugo Rodallega", "Charles N'Zogbia", "Ben Watson", "James McCarthy", "Graeme Sharp", "Scott Carson"]
+        "answers": ["Wayne Rooney", "Cristiano Ronaldo", "Ryan Giggs", "David Beckham", "Paul Scholes", "Roy Keane", "Eric Cantona", "Nicolas Anelka", "Jay-Jay Okocha", "Kevin Davies", "Gary Cahill", "Leighton Baines", "Antonio Valencia", "Victor Moses", "Hugo Rodallega", "Charles N'Zogbia", "Ben Watson", "James McCarthy", "Graeme Sharp", "Sergio Agüero", "David Silva", "Vincent Kompany", "Joe Hart", "Richard Dunne", "Shaun Wright-Phillips", "Yaya Touré", "Pablo Zabaleta", "Peter Beardsley", "Youri Djorkaeff", "El-Hadji Diouf", "Ivan Campo", "Ricardo Gardner", "Jussi Jääskeläinen", "Stelios Giannakopoulos", "Gary Speed", "Scott Carson"]
       },
       {
         "prompt": "Name a player who has played in both the Premier League and La Liga.",
@@ -86,19 +86,16 @@
         "answers": ["Cristiano Ronaldo", "Lionel Messi", "Karim Benzema", "Luka Modrić", "Toni Kroos", "Sergio Ramos", "Andrés Iniesta", "Xavi", "Gerard Piqué", "Clarence Seedorf", "Paolo Maldini", "Alessandro Del Piero", "Didier Drogba", "Samuel Eto'o", "Zinedine Zidane", "Ronaldinho", "Kaká", "Gareth Bale", "Sadio Mané", "Thierry Henry", "David Beckham", "Frank Lampard", "Steven Gerrard", "Iker Casillas", "Dani Alves", "Thomas Müller", "Arjen Robben", "Robert Lewandowski"]
       },
       {
-        "prompt": "Name a player who has played in both the Premier League and Bundesliga.",
-        "weight": 4,
-        "answers": ["Kevin De Bruyne", "Erling Haaland", "Ilkay Gündogan", "Jadon Sancho", "Pierre-Emerick Aubameyang", "Christian Pulisic", "Son Heung-min", "Michael Ballack", "Mesut Özil", "Leroy Sané", "Henrikh Mkhitaryan", "Kevin-Prince Boateng", "Vincent Kompany", "Ivan Perišić", "André Schürrle", "Emre Can", "Xabi Alonso", "Claudio Pizarro", "Owen Hargreaves", "Demba Ba"]
+        "prompt": "Name a player who has scored a goal in a FIFA World Cup final.",
+        "answers": ["Kylian Mbappé", "Lionel Messi", "Zinedine Zidane", "Ronaldo Nazário", "Geoff Hurst", "Pelé", "Mario Götze", "Andrés Iniesta", "Ángel Di María", "Mario Kempes", "Andreas Brehme", "Gerd Müller", "Paul Breitner", "Vavá", "Jairzinho", "Carlos Alberto", "Marco Materazzi", "Jorge Burruchaga", "Jorge Valdano", "Paolo Rossi", "Alcides Ghiggia", "Juan Schiaffino"]
       },
       {
-        "prompt": "Name a player who has played in both the Premier League and Serie A.",
-        "weight": 4,
-        "answers": ["Cristiano Ronaldo", "Zlatan Ibrahimović", "Romelu Lukaku", "Mohamed Salah", "Patrick Vieira", "Thierry Henry", "Gianfranco Zola", "Gianluca Vialli", "Hernán Crespo", "Mario Balotelli", "Carlos Tevez", "Paul Pogba", "Edin Džeko", "David Platt", "Ashley Cole", "Alexis Sánchez", "Olivier Giroud", "Fernando Torres", "Christian Eriksen", "Joe Hart"]
+        "prompt": "Name a player who has won both the FIFA World Cup and the UEFA European Championship.",
+        "answers": ["Franz Beckenbauer", "Gerd Müller", "Jürgen Klinsmann", "Zinedine Zidane", "Didier Deschamps", "Lilian Thuram", "Marcel Desailly", "Thierry Henry", "David Trezeguet", "Patrick Vieira", "Fabien Barthez", "Youri Djorkaeff", "Emmanuel Petit", "Bixente Lizarazu", "Christian Karembeu", "Iker Casillas", "Sergio Ramos", "Xavi", "Andrés Iniesta", "Sergio Busquets", "Gerard Piqué", "David Villa", "Fernando Torres", "Cesc Fàbregas", "Xabi Alonso", "Pedro", "Carles Puyol"]
       },
       {
-        "prompt": "Name a player who has played in both the Premier League and Ligue 1.",
-        "weight": 4,
-        "answers": ["Nicolas Anelka", "Didier Drogba", "David Ginola", "George Weah", "Zlatan Ibrahimović", "Eden Hazard", "Bernardo Silva", "Emmanuel Petit", "Robert Pires", "Eric Cantona", "Claude Makélélé", "Petr Čech", "Florent Malouda", "Laurent Blanc", "Moussa Sissoko", "Alexandre Lacazette", "Olivier Giroud", "Angel Di María", "Hatem Ben Arfa"]
+        "prompt": "Name a player who has scored at least five goals in a single FIFA World Cup tournament.",
+        "answers": ["Kylian Mbappé", "Lionel Messi", "Harry Kane", "Ronaldo Nazário", "Pelé", "Miroslav Klose", "Diego Maradona", "Gary Lineker", "Thomas Müller", "James Rodríguez", "Eusébio", "Jairzinho", "Mario Kempes", "Paolo Rossi", "Davor Šuker", "Grzegorz Lato", "Oleg Salenko", "Teófilo Cubillas", "Vavá", "Ademir de Menezes", "Sándor Kocsis", "Leônidas", "Oldřich Nejedlý", "Gerd Müller", "Just Fontaine"]
       }
     ]
   },
@@ -119,7 +116,7 @@
       },
       {
         "prompt": "Name a player who has won an Olympic tennis singles gold medal.",
-        "answers": ["Rafael Nadal", "Serena Williams", "Andy Murray", "Steffi Graf", "Andre Agassi", "Venus Williams", "Monica Puig", "Elena Dementieva", "Nicolas Massu", "Marc Rosset", "Jennifer Capriati", "Miloslav Mečíř", "Alexander Zverev", "Zheng Qinwen", "Lindsay Davenport", "Yevgeny Kafelnikov", "Justine Henin"]
+        "answers": ["Rafael Nadal", "Serena Williams", "Andy Murray", "Steffi Graf", "Andre Agassi", "Venus Williams", "Monica Puig", "Elena Dementieva", "Nicolas Massu", "Marc Rosset", "Jennifer Capriati", "Miloslav Mečíř", "Alexander Zverev", "Zheng Qinwen", "Yevgeny Kafelnikov", "Novak Djokovic", "Lindsay Davenport", "Justine Henin", "Belinda Bencic", "John Pius Boland", "Charlotte Cooper"]
       }
     ]
   },
