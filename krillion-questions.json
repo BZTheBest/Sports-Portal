@@ -12,7 +12,7 @@
       },
       {
         "prompt": "Name a player who has played regular-season games for both the Chicago Bears and another NFL team.",
-        "answers": ["Khalil Mack", "Jay Cutler", "Brandon Marshall", "Greg Olsen", "Julius Peppers", "Jared Allen", "Matt Forte", "Thomas Jones", "Muhsin Muhammad", "Charles Tillman", "Richard Dent", "Jim Harbaugh", "Rex Grossman", "Kyle Orton", "Mitchell Trubisky", "Jordan Howard", "Allen Robinson", "Taylor Gabriel", "Robbie Gould", "Akiem Hicks"]
+        "answers": ["Khalil Mack", "Justin Fields", "Jay Cutler", "Brandon Marshall", "Greg Olsen", "Julius Peppers", "Jared Allen", "Matt Forte", "Thomas Jones", "Muhsin Muhammad", "Charles Tillman", "Richard Dent", "Jim Harbaugh", "Rex Grossman", "Kyle Orton", "Mitchell Trubisky", "Jordan Howard", "Allen Robinson", "Taylor Gabriel", "Robbie Gould", "Akiem Hicks"]
       },
       {
         "prompt": "Name a quarterback who has started games for at least three NFL franchises.",
@@ -46,19 +46,19 @@
     "questions": [
       {
         "prompt": "Name a player who has won the NBA Most Valuable Player award.",
-        "answers": ["LeBron James", "Michael Jordan", "Kareem Abdul-Jabbar", "Magic Johnson", "Larry Bird", "Stephen Curry", "Kobe Bryant", "Shaquille O'Neal", "Tim Duncan", "Kevin Durant", "Giannis Antetokounmpo", "Nikola Jokić", "Joel Embiid", "Dirk Nowitzki", "Steve Nash", "James Harden", "Russell Westbrook", "Moses Malone", "Charles Barkley", "Hakeem Olajuwon", "Julius Erving", "Bob Pettit", "Bill Russell", "Wilt Chamberlain", "Dave Cowens", "Wes Unseld", "Bob McAdoo", "Allen Iverson", "Kevin Garnett", "Derrick Rose"]
+        "answers": ["LeBron James", "Michael Jordan", "Kareem Abdul-Jabbar", "Magic Johnson", "Larry Bird", "Stephen Curry", "Kobe Bryant", "Shaquille O'Neal", "Tim Duncan", "Kevin Durant", "Giannis Antetokounmpo", "Nikola Jokić", "Joel Embiid", "Dirk Nowitzki", "Steve Nash", "James Harden", "Russell Westbrook", "Moses Malone", "Charles Barkley", "Hakeem Olajuwon", "Julius Erving", "Bob Pettit", "Bill Russell", "Wilt Chamberlain", "Dave Cowens", "Wes Unseld", "Bob McAdoo", "Allen Iverson", "Kevin Garnett", "Derrick Rose", "Bob Cousy"]
       },
       {
         "prompt": "Name a player who has played regular-season games for both the Los Angeles Lakers and another NBA team.",
-        "answers": ["LeBron James", "Shaquille O'Neal", "Kareem Abdul-Jabbar", "Anthony Davis", "Wilt Chamberlain", "Pau Gasol", "Dwight Howard", "Steve Nash", "Gary Payton", "Karl Malone", "Lamar Odom", "D'Angelo Russell", "Russell Westbrook", "Carmelo Anthony", "Dennis Rodman", "Derek Fisher", "Ron Artest", "Glen Rice", "Eddie Jones", "Nick Van Exel", "Robert Horry", "Byron Scott", "Luka Dončić"]
+        "answers": ["LeBron James", "Shaquille O'Neal", "Kareem Abdul-Jabbar", "Anthony Davis", "Wilt Chamberlain", "Pau Gasol", "Dwight Howard", "Steve Nash", "Gary Payton", "Karl Malone", "Lamar Odom", "D'Angelo Russell", "Russell Westbrook", "Carmelo Anthony", "Dennis Rodman", "Derek Fisher", "Ron Artest", "Glen Rice", "Eddie Jones", "Nick Van Exel", "Robert Horry", "Byron Scott", "Luka Dončić", "Kyle Kuzma", "Julius Randle", "Brandon Ingram", "Alex Caruso", "Kentavious Caldwell-Pope", "Lonzo Ball", "Jordan Clarkson", "Larry Nance Jr.", "Brook Lopez", "Rick Fox", "Elden Campbell", "Kurt Rambis", "Nick Young", "Metta World Peace", "Andrew Bynum", "Jordan Hill", "Steve Blake", "Shannon Brown"]
       },
       {
         "prompt": "Name an NBA player who scored at least 25,000 regular-season career points.",
-        "answers": ["LeBron James", "Kareem Abdul-Jabbar", "Karl Malone", "Kobe Bryant", "Michael Jordan", "Dirk Nowitzki", "Wilt Chamberlain", "Kevin Durant", "Shaquille O'Neal", "Carmelo Anthony", "Moses Malone", "Elvin Hayes", "Hakeem Olajuwon", "Oscar Robertson", "Dominique Wilkins", "Tim Duncan", "Paul Pierce", "John Havlicek", "James Harden", "Russell Westbrook", "Reggie Miller", "Jerry West", "Vince Carter", "Alex English", "Kevin Garnett"]
+        "answers": ["LeBron James", "Kareem Abdul-Jabbar", "Karl Malone", "Kobe Bryant", "Michael Jordan", "Dirk Nowitzki", "Wilt Chamberlain", "Kevin Durant", "Shaquille O'Neal", "Carmelo Anthony", "Moses Malone", "Elvin Hayes", "Hakeem Olajuwon", "Oscar Robertson", "Dominique Wilkins", "Tim Duncan", "Paul Pierce", "John Havlicek", "James Harden", "Russell Westbrook", "Reggie Miller", "Jerry West", "Vince Carter", "Alex English", "Kevin Garnett", "Stephen Curry"]
       },
       {
         "prompt": "Name a player who has won the NBA Finals Most Valuable Player award.",
-        "answers": ["Michael Jordan", "LeBron James", "Magic Johnson", "Tim Duncan", "Shaquille O'Neal", "Kobe Bryant", "Stephen Curry", "Kevin Durant", "Kawhi Leonard", "Giannis Antetokounmpo", "Nikola Jokić", "Larry Bird", "Hakeem Olajuwon", "Isiah Thomas", "Dwyane Wade", "Tony Parker", "Dirk Nowitzki", "Paul Pierce", "Andre Iguodala", "Willis Reed", "Jo Jo White", "Moses Malone", "James Worthy", "Dennis Johnson", "Cedric Maxwell", "Chauncey Billups", "Wes Unseld", "Kareem Abdul-Jabbar", "Kevin Garnett"]
+        "answers": ["Michael Jordan", "LeBron James", "Magic Johnson", "Tim Duncan", "Shaquille O'Neal", "Kobe Bryant", "Stephen Curry", "Kevin Durant", "Kawhi Leonard", "Giannis Antetokounmpo", "Nikola Jokić", "Larry Bird", "Hakeem Olajuwon", "Isiah Thomas", "Dwyane Wade", "Tony Parker", "Dirk Nowitzki", "Paul Pierce", "Andre Iguodala", "Willis Reed", "Jo Jo White", "Moses Malone", "James Worthy", "Dennis Johnson", "Cedric Maxwell", "Chauncey Billups", "Wes Unseld", "Kareem Abdul-Jabbar", "Kevin Garnett", "Shai Gilgeous-Alexander"]
       }
     ]
   },

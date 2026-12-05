@@ -189,6 +189,8 @@
     .krillion-input{flex:1;min-width:0;padding:11px 12px;border:1px solid #28546a;border-radius:3px;background:#0d202b;color:var(--text);outline:0}
     .krillion-input:focus{border-color:#70d9ee}
     .krillion-status{min-height:20px;margin:9px 0;color:#8ab7c5;font-size:10px;line-height:1.5}
+    .krillion-status.checking{color:#70d9ee}
+    .krillion-status.checking:before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border:2px solid #28546a;border-top-color:#70d9ee;border-radius:50%;vertical-align:-2px;animation:krillion-spin .7s linear infinite}
     .krillion-status.correct{color:#70e1c0;animation:krillion-rise .35s steps(5,end) both}
     .krillion-status.missed{color:#ffb49a;animation:krillion-rise .3s steps(4,end) both}
     .krillion-guesses{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
@@ -205,7 +207,8 @@
     @keyframes krillion-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
     @keyframes krillion-score{50%{color:#d5faff;transform:scale(1.3)}}
     @keyframes krillion-urgent{to{opacity:.55}}
-    @media(prefers-reduced-motion:reduce){.krillion-shell.krillion-enter,.krillion-game-title,.krillion-question,.krillion-status,.krillion-guess,.krillion-answer-list,.krillion-answer-row,.krillion-buttons button,.krillion-stats .krillion-score-value{animation:none!important}.krillion-timer-bar,.krillion-depth-fill,.krillion-diver{transition:none!important}}
+    @keyframes krillion-spin{to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.krillion-shell.krillion-enter,.krillion-game-title,.krillion-question,.krillion-status,.krillion-guess,.krillion-answer-list,.krillion-answer-row,.krillion-buttons button,.krillion-stats .krillion-score-value,.krillion-status.checking:before{animation:none!important}.krillion-timer-bar,.krillion-depth-fill,.krillion-diver{transition:none!important}}
     .chess-shell{max-width:900px;margin:auto}
     .chess-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
     .chess-board-wrap{display:grid;grid-template-columns:minmax(280px,560px) minmax(190px,1fr);gap:18px;margin-top:16px}
@@ -2002,12 +2005,12 @@
         const bank=await krillionDataPromise;
         if(session!==modalGeneration)return;
         const questions=edition==="Sports"
-          ?Object.entries(bank).flatMap(([,data])=>data.questions.map(question=>({...question,weight:1})))
-          :bank[edition]?.questions;
+          ?Object.entries(bank).flatMap(([sport,data])=>data.questions.map(question=>({...question,sport,weight:1})))
+          :bank[edition]?.questions.map(question=>({...question,sport:edition}));
         if(!Array.isArray(questions)||!questions.length||questions.some(question=>!Array.isArray(question.answers)||question.answers.length<10))throw new Error("This edition does not have enough valid questions to start.");
         const usedQuestions=new Set();
-        const guessedNames=new Set(),guessedLabels=new Map(),missedGuesses=new Set();
-        let currentQuestion=null,round=0,score=0,guessesUsed=0,feedback="",feedbackType="",roundComplete=false,deadline=0,scorePulse=false,diveDepth=0;
+        const guessedNames=new Set(),guessedLabels=new Map(),missedGuesses=new Set(),dynamicPoints=new Map();
+        let currentQuestion=null,round=0,score=0,guessesUsed=0,feedback="",feedbackType="",roundComplete=false,deadline=0,scorePulse=false,diveDepth=0,isVerifying=false,pendingVerificationAt=0;
         const roundDuration=25000;
         const normalizeAnswer=value=>String(value).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
         const normalizeCompact=value=>normalizeAnswer(value).replace(/\s/g,"");
@@ -2038,7 +2041,7 @@
           index=aliases.findIndex(entry=>entry.aliases.some(alias=>normalizeCompact(alias).length>=3&&oneLetterApart(compact,normalizeCompact(alias))));
           return index;
         };
-        const answerPoints=index=>Math.round(5+index/(currentQuestion.answers.length-1)*55);
+        const answerPoints=(index,name=currentQuestion.answers[index])=>dynamicPoints.get(normalizeAnswer(name))??Math.round(5+index/(currentQuestion.answers.length-1)*55);
         const stopRoundTimer=()=>{
           if(krillionRoundTimer!==null){clearInterval(krillionRoundTimer);krillionRoundTimer=null}
         };
@@ -2054,6 +2057,7 @@
           stopRoundTimer();
           krillionRoundTimer=setInterval(()=>{
             if(session!==modalGeneration){stopRoundTimer();return}
+            if(pendingVerificationAt)return;
             const remaining=Math.max(0,deadline-Date.now()),seconds=Math.ceil(remaining/1000);
             const clock=modal.querySelector("#krillion-time"),bar=modal.querySelector("#krillion-timer-bar"),timer=modal.querySelector("#krillion-timer");
             if(clock)clock.textContent=String(seconds);
@@ -2079,40 +2083,82 @@
           guessedNames.clear();
           guessedLabels.clear();
           missedGuesses.clear();
+          dynamicPoints.clear();
+          isVerifying=false;
+          pendingVerificationAt=0;
           feedback="";
           feedbackType="";
         };
         const draw=()=>{
           if(session!==modalGeneration)return;
           const complete=roundComplete;
-          const orderedAnswers=currentQuestion.answers.map((name,index)=>({name,index,points:answerPoints(index)})).sort((a,b)=>b.points-a.points);
+          const orderedAnswers=currentQuestion.answers.map((name,index)=>({name,index,points:answerPoints(index,name)})).sort((a,b)=>b.points-a.points);
           const secondsLeft=Math.max(0,Math.ceil((deadline-Date.now())/1000));
           const guessChips=[...guessedNames].map(name=>{const found=currentQuestion.answers.find(answer=>normalizeAnswer(answer)===name);return `<span class="krillion-guess correct">${escapeHtml(found||name)} ✓</span>`}).join("")+[...missedGuesses].map(name=>`<span class="krillion-guess missed">${escapeHtml(guessedLabels.get(name)||name)}</span>`).join("");
-          modal.innerHTML=`<div class="krillion-shell krillion-enter"><div class="modal-head"><span class="eyebrow">KRILLION · ${escapeHtml(edition.toUpperCase())}</span><button class="modal-close" aria-label="Close">×</button></div><h2 class="krillion-game-title" id="modal-title">Krillion ${escapeHtml(edition)}</h2><p class="modal-copy">25 seconds per round · one guess for points. First, last, or full names work; one-letter typos and accents are accepted. Rarer answers sink deeper and score more. Points are curated tiers, not survey results.</p><div class="krillion-stats"><span>ROUND <b>${round}</b></span><span>DEPTH <b>${diveDepth}m</b></span><span>YOUR SCORE <b class="krillion-score-value${scorePulse?" pulse":""}">${score}</b></span></div><div class="krillion-ocean" role="img" aria-label="Dive depth ${diveDepth} metres"><div class="krillion-depth-track"><div class="krillion-depth-fill" style="height:${diveDepth}%"></div></div><span class="krillion-diver" style="top:${8+diveDepth*.72}px"></span><span class="krillion-depth-caption">SURFACE</span><span class="krillion-depth-label">DIVE DEPTH ${diveDepth}m</span></div><div class="krillion-question">${escapeHtml(currentQuestion.prompt)}</div><div class="krillion-timer${!roundComplete&&secondsLeft<=5?" urgent":""}" id="krillion-timer" role="timer" aria-label="${secondsLeft} seconds remaining"><div class="krillion-timer-label"><span>TIME LEFT</span><span><b id="krillion-time">${secondsLeft}</b>s</span></div><div class="krillion-timer-track"><div class="krillion-timer-bar" id="krillion-timer-bar" style="width:${secondsLeft/25*100}%"></div></div></div><div class="krillion-status ${feedbackType}" role="status" aria-live="polite">${escapeHtml(feedback||"Type one answer and press Enter.")}</div>${!complete?`<form class="krillion-form" id="krillion-form"><input class="krillion-input" id="krillion-answer" type="text" autocomplete="off" maxlength="80" placeholder="First name, last name, or full name…" aria-label="Your answer"><button class="primary" type="submit">GUESS</button></form><div class="krillion-buttons"><button class="formation" id="krillion-reveal">REVEAL ANSWERS</button></div>`:`<div class="krillion-answer-list" aria-label="Answer key">${orderedAnswers.map((answer,index)=>`<div class="krillion-answer-row" style="--answer-index:${index}"><span>${escapeHtml(answer.name)}${guessedNames.has(normalizeAnswer(answer.name))?" ✓":""}</span><small>${answer.points} PTS</small></div>`).join("")}</div><div class="krillion-buttons"><button class="primary" id="krillion-next">NEXT QUESTION ↗</button></div>`}<div class="krillion-guesses">${guessChips}</div></div>`;
+          modal.innerHTML=`<div class="krillion-shell krillion-enter"><div class="modal-head"><span class="eyebrow">KRILLION · ${escapeHtml(edition.toUpperCase())}</span><button class="modal-close" aria-label="Close">×</button></div><h2 class="krillion-game-title" id="modal-title">Krillion ${escapeHtml(edition)}</h2><p class="modal-copy">One guess for points. First, last, or full names work; accents and one-letter typos are accepted. Unlisted NFL, MLB, and soccer answers are checked against player records. Other editions use their built-in answer lists.</p><div class="krillion-stats"><span>ROUND <b>${round}</b></span><span>DEPTH <b>${diveDepth}m</b></span><span>YOUR SCORE <b class="krillion-score-value${scorePulse?" pulse":""}">${score}</b></span></div><div class="krillion-ocean" role="img" aria-label="Dive depth ${diveDepth} metres"><div class="krillion-depth-track"><div class="krillion-depth-fill" style="height:${diveDepth}%"></div></div><span class="krillion-diver" style="top:${8+diveDepth*.72}px"></span><span class="krillion-depth-caption">SURFACE</span><span class="krillion-depth-label">DIVE DEPTH ${diveDepth}m</span></div><div class="krillion-question">${escapeHtml(currentQuestion.prompt)}</div><div class="krillion-timer${!roundComplete&&secondsLeft<=5?" urgent":""}" id="krillion-timer" role="timer" aria-label="${secondsLeft} seconds remaining"><div class="krillion-timer-label"><span>TIME LEFT</span><span><b id="krillion-time">${secondsLeft}</b>s</span></div><div class="krillion-timer-track"><div class="krillion-timer-bar" id="krillion-timer-bar" style="width:${secondsLeft/25*100}%"></div></div></div><div class="krillion-status ${isVerifying?"checking":feedbackType}" role="status" aria-live="polite">${escapeHtml(feedback||"Type one answer and press Enter.")}</div>${!complete?`<form class="krillion-form" id="krillion-form"><input class="krillion-input" id="krillion-answer" type="text" autocomplete="off" maxlength="80" placeholder="First name, last name, or full name…" aria-label="Your answer"${isVerifying?" disabled":""}><button class="primary" type="submit"${isVerifying?" disabled":""}>${isVerifying?"CHECKING…":"GUESS"}</button></form><div class="krillion-buttons"><button class="formation" id="krillion-reveal"${isVerifying?" disabled":""}>REVEAL ANSWERS</button></div>`:`<div class="krillion-answer-list" aria-label="Answer key">${orderedAnswers.map((answer,index)=>`<div class="krillion-answer-row" style="--answer-index:${index}"><span>${escapeHtml(answer.name)}${guessedNames.has(normalizeAnswer(answer.name))?" ✓":""}</span><small>${answer.points} PTS</small></div>`).join("")}</div><div class="krillion-buttons"><button class="primary" id="krillion-next">NEXT QUESTION ↗</button></div>`}<div class="krillion-guesses">${guessChips}</div></div>`;
           modal.querySelector(".modal-close").addEventListener("click",closeModal);
           const form=modal.querySelector("#krillion-form");
           if(form){
-            form.addEventListener("submit",event=>{
+            form.addEventListener("submit",async event=>{
               event.preventDefault();
               const input=modal.querySelector("#krillion-answer");
               const answer=input.value.trim();
               const normalized=normalizeAnswer(answer);
-              if(roundComplete)return;
+              if(roundComplete||isVerifying)return;
               if(Date.now()>=deadline){finishRound("Time’s up! Here are the answers.");return}
               if(!normalized){feedback="Enter a player name.";feedbackType="missed";draw();return}
-              const index=findAnswerIndex(answer);
+              let index=findAnswerIndex(answer),canonical="",points=0,source="";
+              if(index<0){
+                isVerifying=true;
+                pendingVerificationAt=Date.now();
+                feedback=`Checking ${currentQuestion.sport} player records…`;
+                feedbackType="";
+                draw();
+                try{
+                  const response=await fetch("/api/krillion/validate",{
+                    method:"POST",
+                    headers:{"Content-Type":"application/json",Accept:"application/json"},
+                    body:JSON.stringify({sport:currentQuestion.sport,prompt:currentQuestion.prompt,answer})
+                  });
+                  const validation=await response.json();
+                  if(!response.ok)throw new Error(validation.error||`Answer check returned HTTP ${response.status}.`);
+                  if(session!==modalGeneration)return;
+                  deadline+=Date.now()-pendingVerificationAt;
+                  pendingVerificationAt=0;
+                  isVerifying=false;
+                  if(validation.verified){
+                    canonical=validation.canonical;
+                    points=Number(validation.points)||60;
+                    source=validation.source||"extended player records";
+                    currentQuestion.answers.push(canonical);
+                    dynamicPoints.set(normalizeAnswer(canonical),points);
+                    index=currentQuestion.answers.length-1;
+                  }
+                }catch(error){
+                  if(session!==modalGeneration)return;
+                  deadline+=Date.now()-pendingVerificationAt;
+                  pendingVerificationAt=0;
+                  isVerifying=false;
+                  feedback=`Could not verify this answer. Your guess is still available: ${error.message}`;
+                  feedbackType="missed";
+                  draw();
+                  modal.querySelector("#krillion-answer")?.focus();
+                  return;
+                }
+              }
               if(index>=0){
-                const canonical=currentQuestion.answers[index],canonicalKey=normalizeAnswer(canonical);
+                canonical=canonical||currentQuestion.answers[index];
+                const canonicalKey=normalizeAnswer(canonical);
                 guessedNames.add(canonicalKey);
                 guessedLabels.set(canonicalKey,answer);
                 guessesUsed++;
-                const points=answerPoints(index);score+=points;scorePulse=true;diveDepth=Math.min(90,diveDepth+Math.max(5,Math.round(points/60*18)));
-                feedback=`${canonical} accepted: +${points} points. Round over — check the answer key below.`;feedbackType="correct";
+                points=points||answerPoints(index,canonical);score+=points;scorePulse=true;diveDepth=Math.min(90,diveDepth+Math.max(5,Math.round(points/60*18)));
+                feedback=`${canonical} accepted: +${points} points.${source?` Verified with ${source}.`:""} Round over — check the answer key below.`;feedbackType="correct";
               }else{
                 missedGuesses.add(normalized);
                 guessedLabels.set(normalized,answer);
                 guessesUsed++;
-                feedback="Not in this curated answer key. This was your one guess — check the answer key below.";feedbackType="missed";
+                feedback="Not verified in the available player records. This was your one guess — check the answer key below.";feedbackType="missed";
               }
               roundComplete=true;
               stopRoundTimer();
